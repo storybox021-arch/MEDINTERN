@@ -1,0 +1,17 @@
+{
+  "name": "medintern",
+  "version": "1.0.0",
+  "description": "MBBS Internship Companion & NEET PG Prep App",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "Dr. Aditya",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

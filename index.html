@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDINTERN - MBBS Internship Companion & NEET PG Prep</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google APIs & Identity client libraries -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                        <circle cx="12" cy="12" r="10" stroke-dasharray="4 4" />
+                    </svg>
+                    <span class="logo-text">MED<span class="text-accent">INTERN</span></span>
+                </div>
+                <button class="close-sidebar-btn" id="closeSidebarBtn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <div class="user-profile-summary">
+                <div class="profile-avatar">
+                    <span id="profileInitials">DR</span>
+                </div>
+                <div class="profile-info">
+                    <h4 id="profileNameDisplay">Dr. Aditya</h4>
+                    <p id="profileRotationDisplay">Internal Medicine</p>
+                </div>
+                <button class="edit-profile-btn" id="editProfileBtn" title="Edit Profile">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                </button>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#rotations" class="nav-item" data-tab="rotations">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line></svg>
+                    <span>Rotations & Procedures</span>
+                </a>
+                <a href="#logbook" class="nav-item" data-tab="logbook">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <span>Case Logger</span>
+                </a>
+                <a href="#formulary" class="nav-item" data-tab="formulary">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                    <span>Drug Formulary</span>
+                </a>
+                <a href="#calculators" class="nav-item" data-tab="calculators">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="15" y2="22"></line><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="18"></line><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path></svg>
+                    <span>Medical Calculators</span>
+                </a>
+                <a href="#health-monitor" class="nav-item" data-tab="health-monitor">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span>Health Monitor</span>
+                </a>
+                <a href="#ecg" class="nav-item" data-tab="ecg">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    <span>ECG Assistant</span>
+                </a>
+                <a href="#rx-maker" class="nav-item" data-tab="rx-maker">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="12" y1="15" x2="12" y2="11"></line><line x1="10" y1="13" x2="14" y2="13"></line></svg>
+                    <span>Prescription Maker</span>
+                </a>
+                <a href="#ward-checklist" class="nav-item" data-tab="ward-checklist">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                    <span>Ward Checklist</span>
+                </a>
+                <a href="#emergency" class="nav-item" data-tab="emergency">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <span>Emergency Protocols</span>
+                </a>
+                <a href="#duty-scheduler" class="nav-item" data-tab="duty-scheduler">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span>Duty Roster</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <button class="menu-toggle-btn" id="menuToggleBtn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <div class="topbar-title-section">
+                    <h2 id="currentTabTitle">Dashboard</h2>
+                </div>
+                <div class="topbar-actions">
+                    <button class="theme-toggle" id="themeToggle" title="Toggle Light/Dark Theme">
+                        <svg class="theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <svg class="theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </button>
+                    <div class="current-date-badge" id="currentDateBadge">July 5, 2026</div>
+                </div>
+            </header>
+
+            <!-- Tab Contents -->
+            <div class="tab-viewport">
+                
+                <!-- 1. DASHBOARD VIEW -->
+                <section id="dashboard" class="tab-pane active">
+                    <div class="welcome-banner">
+                        <div class="welcome-text">
+                            <h1 id="welcomeGreeting">Welcome back, Dr. Aditya</h1>
+                            <p>Here is your clinical command center for today's ward shifts and study targets.</p>
+                        </div>
+                        <div class="quick-timer-widget">
+                            <span class="timer-label">Duty Timer</span>
+                            <span class="timer-display" id="dutyTimerDisplay">00:00:00</span>
+                            <div class="flex gap-2">
+                                <button class="btn btn-sm btn-accent" id="toggleDutyTimerBtn">Start Shift</button>
+                                <button class="btn btn-sm btn-outline-cyan" onclick="requestNotificationPermission()" title="Enable Desktop Notifications" style="padding: 4px 8px; font-size: 0.75rem; border-radius: 4px;">🔔 Enable Alerts</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout cols-3 mt-6">
+                        <div class="card glass-card stat-card border-glow-cyan">
+                            <div class="stat-icon bg-cyan-soft text-cyan">
+                                <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Active Rotation</span>
+                                <h3 class="stat-value" id="dashActiveRotation">Internal Medicine</h3>
+                                <p class="stat-sub" id="dashRotationDays">Day 12 of 30</p>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card stat-card border-glow-emerald">
+                            <div class="stat-icon bg-emerald-soft text-emerald">
+                                <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Cases Logged</span>
+                                <h3 class="stat-value" id="dashTotalCases">0</h3>
+                                <p class="stat-sub">Across postings</p>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card stat-card border-glow-indigo">
+                            <div class="stat-icon bg-indigo-soft text-indigo">
+                                <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Internship Progress</span>
+                                <h3 class="stat-value" id="dashInternProgressPct">45%</h3>
+                                <div class="progress-bar-container"><div class="progress-bar bg-indigo" id="dashInternProgressBar" style="width: 45%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout cols-3-1 mt-6">
+                        <!-- Left Main Panel: Today's Clinical Dashboard -->
+                        <div class="panel-left flex flex-column gap-6">
+                            <!-- Shift / Schedule -->
+                            <div class="card glass-card flex-grow-1">
+                                <div class="card-header flex justify-between align-center">
+                                    <h3 class="card-title text-gradient-cyan">Today's Duty Schedule</h3>
+                                    <a href="#duty-scheduler" class="btn btn-sm btn-outline-cyan">View Scheduler</a>
+                                </div>
+                                <div id="dashDutyWidget" class="card-body">
+                                    <div class="empty-state text-center py-6">
+                                        <p>No duty shifts scheduled for today.</p>
+                                        <button class="btn btn-sm btn-accent mt-3" id="quickAddDutyBtn">Add Today's Shift</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Ward Round Checklist -->
+                            <div class="card glass-card">
+                                <div class="card-header flex justify-between align-center">
+                                    <h3 class="card-title text-gradient-emerald">High Priority Ward Jobs</h3>
+                                    <a href="#ward-checklist" class="btn btn-sm btn-outline-emerald">Manage Checklist</a>
+                                </div>
+                                <div class="card-body">
+                                    <div id="dashWardChecklist" class="checklist-items">
+                                        <!-- Javascript pre-populates -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Sidebar Panel: Clinical Pearl -->
+                        <div class="panel-right flex flex-column gap-6">
+                            <!-- Diagnostic Tip / Clinical Pearl -->
+                            <div class="card glass-card gradient-border-glow">
+                                <div class="card-header">
+                                    <h3 class="card-title text-gradient-gold">Clinical Pearl of the Day</h3>
+                                </div>
+                                <div class="card-body quote-card">
+                                    <p class="quote-text" id="clinicalPearlText">"In a patient with cardiac chest pain, a normal ECG does NOT rule out unstable angina or acute myocardial infarction."</p>
+                                    <span class="quote-author">— Ward Rounds Teaching</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. ROTATIONS & PROCEDURES VIEW -->
+                <section id="rotations" class="tab-pane">
+                    <div class="flex flex-column gap-6">
+                        <!-- Rotation Trackers -->
+                        <div class="card glass-card">
+                            <div class="card-header flex justify-between align-center">
+                                <h3 class="card-title text-gradient-cyan">Clinical Rotation Tracker</h3>
+                                <button class="btn btn-sm btn-outline-cyan" id="resetRotationsBtn">Reset Postings</button>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-4">Click and update your active clinical postings. Set progress to keep your dashboard updated.</p>
+                                <div class="rotations-grid" id="rotationsContainer">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Procedures Counter Logbook -->
+                        <div class="card glass-card">
+                            <div class="card-header flex justify-between align-center">
+                                <h3 class="card-title text-gradient-emerald">Mandatory Internship Procedures Log</h3>
+                                <button class="btn btn-sm btn-outline-emerald" id="resetProceduresBtn">Reset Procedures</button>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-4">Log clinical procedures performed, assisted, or observed during your duties to fulfill MBBS requirements.</p>
+                                <div class="table-responsive">
+                                    <table class="data-table" id="proceduresTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Procedure Name</th>
+                                                <th class="text-center">Observed</th>
+                                                <th class="text-center">Assisted</th>
+                                                <th class="text-center">Performed</th>
+                                                <th>Target Done</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="proceduresTableBody">
+                                            <!-- Pre-populated by JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Procedures Guide Card -->
+                        <div class="card glass-card border-glow-cyan">
+                            <div class="card-header">
+                                <h3 class="card-title text-gradient-cyan">Clinical Procedures Bedside Guide</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="grid-layout cols-1-3">
+                                    <!-- Procedure list -->
+                                    <div class="drug-list-column border-right-slate pr-4" style="max-height: 450px; overflow-y: auto;">
+                                        <div class="list-group" id="procedureGuideList">
+                                            <!-- Dynamically populated list -->
+                                        </div>
+                                    </div>
+                                    <!-- Procedure steps details -->
+                                    <div class="drug-detail-column pl-4" id="procedureGuideDetails">
+                                        <div class="empty-state text-center py-6">
+                                            <h4>Select a Procedure to View Guide</h4>
+                                            <p class="text-muted">Review bedside steps, equipment checklist, and complications.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. CASE LOGGER VIEW -->
+                <section id="logbook" class="tab-pane">
+                    <div class="grid-layout cols-1-3">
+                        <!-- Left Panel: Log a New Case -->
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <h3 class="card-title text-gradient-emerald">Log Clinical Case</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="logCaseForm" class="flex flex-column gap-4">
+                                    <div class="form-group">
+                                        <label for="caseDate">Date</label>
+                                        <input type="date" id="caseDate" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="caseDept">Department</label>
+                                        <select id="caseDept" required>
+                                            <option value="">Select Posting</option>
+                                            <option value="Community Medicine">Community Medicine</option>
+                                            <option value="General Medicine">General Medicine</option>
+                                            <option value="General Surgery">General Surgery</option>
+                                            <option value="Lab Sciences">Lab Sciences</option>
+                                            <option value="Obstetrics & Gynecology">Obstetrics & Gynecology</option>
+                                            <option value="Pediatrics">Pediatrics</option>
+                                            <option value="EM & Family Medicine">EM & Family Medicine</option>
+                                            <option value="Psychiatry">Psychiatry</option>
+                                            <option value="Anaesthesia">Anaesthesia</option>
+                                            <option value="Orthopedics">Orthopedics</option>
+                                            <option value="E.N.T.">E.N.T.</option>
+                                            <option value="Ophthalmology">Ophthalmology</option>
+                                            <option value="Dermatology">Dermatology</option>
+                                            <option value="Electives">Elective Posting</option>
+                                            <option value="Others">Others</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="caseId">Patient Initials / Case ID <span class="subtext">(For Privacy)</span></label>
+                                        <input type="text" id="caseId" placeholder="e.g. R.K.S or Case #102" required>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div class="form-group flex-grow-1">
+                                            <label for="caseAge">Age</label>
+                                            <input type="number" id="caseAge" placeholder="e.g. 45" required>
+                                        </div>
+                                        <div class="form-group flex-grow-1">
+                                            <label for="caseGender">Gender</label>
+                                            <select id="caseGender" required>
+                                                <option value="M">Male</option>
+                                                <option value="F">Female</option>
+                                                <option value="O">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="caseComplaints">Presenting Complaints</label>
+                                        <textarea id="caseComplaints" rows="2" placeholder="e.g. Fever with chills, chest pain x 3 hours" required></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="caseDiagnosis">Final/Working Diagnosis</label>
+                                        <input type="text" id="caseDiagnosis" placeholder="e.g. Inferior Wall STEMI" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="caseLearning">Key Clinical Learning Points</label>
+                                        <textarea id="caseLearning" rows="3" placeholder="e.g. Identified reciprocal changes in I, aVL. Doses of Aspirin and Clopidogrel loaded." required></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="caseProcedures">Procedures Performed (If any)</label>
+                                        <input type="text" id="caseProcedures" placeholder="e.g. ECG taken, IV line secured, urinary catheterization done">
+                                    </div>
+                                    <button type="submit" class="btn btn-accent mt-2">Add to Digital Logbook</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Logged Cases History -->
+                        <div class="card glass-card">
+                            <div class="card-header flex justify-between align-center flex-wrap gap-4">
+                                <h3 class="card-title text-gradient-cyan">Digital Logbook Entries</h3>
+                                <div class="flex gap-2">
+                                    <button class="btn btn-sm btn-outline-cyan" id="exportLogbookBtn">Export (JSON)</button>
+                                    <button class="btn btn-sm btn-outline-emerald" id="printLogbookBtn">Print / PDF</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="filter-bar flex gap-4 mb-4 flex-wrap">
+                                    <input type="text" id="searchCases" class="search-input" placeholder="Search by diagnosis, complaints, ID...">
+                                    <select id="filterDept" class="filter-select">
+                                        <option value="All">All Departments</option>
+                                        <option value="Community Medicine">Community Medicine</option>
+                                        <option value="General Medicine">General Medicine</option>
+                                        <option value="General Surgery">General Surgery</option>
+                                        <option value="Lab Sciences">Lab Sciences</option>
+                                        <option value="Obstetrics & Gynecology">Obstetrics & Gynecology</option>
+                                        <option value="Pediatrics">Pediatrics</option>
+                                        <option value="EM & Family Medicine">EM & Family Medicine</option>
+                                        <option value="Psychiatry">Psychiatry</option>
+                                        <option value="Anaesthesia">Anaesthesia</option>
+                                        <option value="Orthopedics">Orthopedics</option>
+                                        <option value="E.N.T.">E.N.T.</option>
+                                        <option value="Ophthalmology">Ophthalmology</option>
+                                        <option value="Dermatology">Dermatology</option>
+                                        <option value="Electives">Elective Posting</option>
+                                    </select>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="data-table" id="casesHistoryTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Case ID</th>
+                                                <th>Dept</th>
+                                                <th>Age/Sex</th>
+                                                <th>Diagnosis</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="casesHistoryBody">
+                                            <!-- Dynamically filled -->
+                                            <tr id="emptyCasesPlaceholder">
+                                                <td colspan="6" class="text-center py-6 text-muted">
+                                                    No case entries matching the search criteria. Use the form on the left to add a case.
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. DRUG FORMULARY VIEW -->
+                <section id="formulary" class="tab-pane">
+                    <div class="card glass-card">
+                        <div class="card-header">
+                            <h3 class="card-title text-gradient-cyan">Clinical Drug Formulary Search</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="search-bar-centered mb-6">
+                                <input type="text" id="formularySearchInput" class="search-input large" placeholder="Search drug name (e.g. Paracetamol, Amlodipine, Amoxicillin)...">
+                            </div>
+
+                            <div class="grid-layout cols-1-3">
+                                <!-- Left Column: Drug list -->
+                                <div class="drug-list-column border-right-slate pr-4" style="max-height: 500px; overflow-y: auto;">
+                                    <div class="list-group" id="drugDirectoryList">
+                                        <!-- Dynamically generated list -->
+                                    </div>
+                                </div>
+                                <!-- Right Column: Drug details -->
+                                <div class="drug-detail-column pl-4" id="drugDetailContainer">
+                                    <div class="empty-state text-center py-6">
+                                        <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" class="text-muted"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                        <h4 class="mt-4">Select a drug to view details</h4>
+                                        <p class="text-muted">Use the search bar or pick from the directory to review adult/pediatric dosages, side effects, and contraindications.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. MEDICAL CALCULATORS VIEW -->
+                <section id="calculators" class="tab-pane">
+                    <div class="tabs-subnav-container">
+                        <button class="sub-tab-btn active" data-subtab="gcs-calc">GCS Score</button>
+                        <button class="sub-tab-btn" data-subtab="apgar-calc">APGAR Score</button>
+                        <button class="sub-tab-btn" data-subtab="abg-calc">ABG Interpreter</button>
+                        <button class="sub-tab-btn" data-subtab="ped-dose-calc">Pediatric Dose</button>
+                        <button class="sub-tab-btn" data-subtab="iv-drip-calc">IV Infusion Rate</button>
+                    </div>
+
+                    <!-- GCS Calculator Subpanel -->
+                    <div id="gcs-calc" class="sub-tab-pane active card glass-card mt-6">
+                        <div class="card-header">
+                            <h3 class="card-title text-gradient-cyan">Glasgow Coma Scale (GCS) Calculator</h3>
+                        </div>
+                        <div class="card-body grid-layout cols-2">
+                            <div class="calculator-inputs flex flex-column gap-4">
+                                <div class="form-group">
+                                    <label for="gcsEye">Eye Opening Response (E)</label>
+                                    <select id="gcsEye" class="calc-input">
+                                        <option value="4">4 - Spontaneous</option>
+                                        <option value="3">3 - To sound/verbal command</option>
+                                        <option value="2">2 - To pressure/pain</option>
+                                        <option value="1">1 - None</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gcsVerbal">Verbal Response (V)</label>
+                                    <select id="gcsVerbal" class="calc-input">
+                                        <option value="5">5 - Oriented</option>
+                                        <option value="4">4 - Confused</option>
+                                        <option value="3">3 - Inappropriate words</option>
+                                        <option value="2">2 - Incomprehensible sounds</option>
+                                        <option value="1">1 - None</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gcsMotor">Motor Response (M)</label>
+                                    <select id="gcsMotor" class="calc-input">
+                                        <option value="6">6 - Obeys commands</option>
+                                        <option value="5">5 - Localizes to pain</option>
+                                        <option value="4">4 - Normal flexion withdrawal</option>
+                                        <option value="3">3 - Abnormal flexion (decorticate)</option>
+                                        <option value="2">2 - Extension response (decerebrate)</option>
+                                        <option value="1">1 - None</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="calculator-output flex flex-column justify-center align-center border-left-slate pl-6 text-center">
+                                <span class="output-label">Total GCS Score</span>
+                                <span class="score-circle-display" id="gcsResultScore">E4 V5 M6 = 15</span>
+                                <span class="score-severity-tag bg-emerald text-dark" id="gcsSeverityDisplay">Mild / Normal</span>
+                                <p class="score-notes mt-4" id="gcsInterpretationText">Patient is fully conscious, oriented, and obeys commands. GCS 15.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- APGAR Score Calculator Subpanel -->
+                    <div id="apgar-calc" class="sub-tab-pane card glass-card mt-6">
+                        <div class="card-header">
+                            <h3 class="card-title text-gradient-emerald">APGAR Score Calculator</h3>
+                        </div>
+                        <div class="card-body grid-layout cols-2">
+                            <div class="calculator-inputs flex flex-column gap-4">
+                                <div class="form-group">
+                                    <label for="apgarAppearance">Appearance (Skin Color)</label>
+                                    <select id="apgarAppearance" class="calc-input">
+                                        <option value="2">2 - Completely pink</option>
+                                        <option value="1">1 - Pink body, blue extremities (acrocyanosis)</option>
+                                        <option value="0">0 - Blue/pale all over</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="apgarPulse">Pulse (Heart Rate)</label>
+                                    <select id="apgarPulse" class="calc-input">
+                                        <option value="2">2 - > 100 bpm</option>
+                                        <option value="1">1 - < 100 bpm</option>
+                                        <option value="0">0 - Absent pulse</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="apgarGrimace">Grimace (Reflex Irritability)</label>
+                                    <select id="apgarGrimace" class="calc-input">
+                                        <option value="2">2 - Cry/cough/sneeze/pull away on stimulation</option>
+                                        <option value="1">1 - Grimace / feeble cry on stimulation</option>
+                                        <option value="0">0 - No response to stimulation</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="apgarActivity">Activity (Muscle Tone)</label>
+                                    <select id="apgarActivity" class="calc-input">
+                                        <option value="2">2 - Active motion, well flexed limbs</option>
+                                        <option value="1">1 - Some flexion of extremities</option>
+                                        <option value="0">0 - Limp / flaccid tone</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="apgarRespiration">Respiration (Breathing effort)</label>
+                                    <select id="apgarRespiration" class="calc-input">
+                                        <option value="2">2 - Vigorous cry, regular respirations</option>
+                                        <option value="1">1 - Slow, irregular, weak cry</option>
+                                        <option value="0">0 - Absent respirations (apnea)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="calculator-output flex flex-column justify-center align-center border-left-slate pl-6 text-center">
+                                <span class="output-label">APGAR Score</span>
+                                <span class="score-circle-display" id="apgarResultScore">10 / 10</span>
+                                <span class="score-severity-tag bg-emerald text-dark" id="apgarSeverityDisplay">Excellent / Normal</span>
+                                <p class="score-notes mt-4" id="apgarInterpretationText">Active, crying infant with heart rate above 100 and pink color.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ABG Interpreter Subpanel -->
+                    <div id="abg-calc" class="sub-tab-pane card glass-card mt-6">
+                        <div class="card-header">
+                            <h3 class="card-title text-gradient-indigo">ABG (Arterial Blood Gas) Interpreter</h3>
+                        </div>
+                        <div class="card-body grid-layout cols-2">
+                            <div class="calculator-inputs flex flex-column gap-4">
+                                <div class="form-group">
+                                    <label for="abgPh">pH <span class="subtext">(Normal: 7.35 - 7.45)</span></label>
+                                    <input type="number" step="0.01" id="abgPh" placeholder="e.g. 7.28" class="calc-input" value="7.40">
+                                </div>
+                                <div class="form-group">
+                                    <label for="abgPco2">pCO2 (mmHg) <span class="subtext">(Normal: 35 - 45)</span></label>
+                                    <input type="number" step="0.1" id="abgPco2" placeholder="e.g. 52" class="calc-input" value="40">
+                                </div>
+                                <div class="form-group">
+                                    <label for="abgHco3">HCO3- (mEq/L) <span class="subtext">(Normal: 22 - 26)</span></label>
+                                    <input type="number" step="0.1" id="abgHco3" placeholder="e.g. 18" class="calc-input" value="24">
+                                </div>
+                                <button class="btn btn-indigo mt-2" id="interpretAbgBtn">Analyze Blood Gas</button>
+                            </div>
+                            <div class="calculator-output flex flex-column justify-center align-center border-left-slate pl-6 text-center">
+                                <span class="output-label">ABG Analysis Report</span>
+                                <div class="analysis-status-display text-gradient-indigo" id="abgInterpretationTitle" style="font-size: 1.5rem; font-weight: 700; margin: 15px 0;">Normal Acid-Base Status</div>
+                                <div class="flex gap-2 mb-4">
+                                    <span class="tag" id="abgPhTag">pH: Normal</span>
+                                    <span class="tag" id="abgpCo2Tag">pCO2: Normal</span>
+                                    <span class="tag" id="abgHco3Tag">HCO3: Normal</span>
+                                </div>
+                                <p class="score-notes" id="abgExplanationText">All inputs are within normal physiological ranges. Check clinical correlation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pediatric Dose Calculator Subpanel -->
+                    <div id="ped-dose-calc" class="sub-tab-pane card glass-card mt-6">
+                        <div class="card-header">
+                            <h3 class="card-title text-gradient-violet">Pediatric Drug Dosage Calculator</h3>
+                        </div>
+                        <div class="card-body grid-layout cols-2">
+                            <div class="calculator-inputs flex flex-column gap-4">
+                                <div class="form-group">
+                                    <label for="pedWeight">Child's Weight (kg)</label>
+                                    <input type="number" step="0.1" id="pedWeight" placeholder="e.g. 12.5" class="calc-input" value="10">
+                                </div>
+                                <div class="form-group">
+                                    <label for="pedDrugSelect">Choose Drug Formula</label>
+                                    <select id="pedDrugSelect" class="calc-input">
+                                        <option value="paracetamol_120">Paracetamol Syrup (120 mg / 5 mL)</option>
+                                        <option value="paracetamol_250">Paracetamol Syrup (250 mg / 5 mL)</option>
+                                        <option value="ibuprofen_100">Ibuprofen Syrup (100 mg / 5 mL)</option>
+                                        <option value="amoxicillin_125">Amoxicillin Syrup (125 mg / 5 mL)</option>
+                                        <option value="amoxicillin_250">Amoxicillin Syrup (250 mg / 5 mL)</option>
+                                    </select>
+                                </div>
+                                <p class="text-muted subtext" id="pedDrugFormulaDoseInfo">Formula base dose: Paracetamol (15 mg/kg per dose).</p>
+                            </div>
+                            <div class="calculator-output flex flex-column justify-center align-center border-left-slate pl-6 text-center">
+                                <span class="output-label">Calculated Single Dose</span>
+                                <div class="score-circle-display text-violet" id="pedResultMg" style="font-size: 2.2rem;">150 mg</div>
+                                <div class="score-severity-tag bg-violet text-white" id="pedResultMl">6.25 mL</div>
+                                <p class="score-notes mt-4">Give orally up to 4 times a day (minimum 4-6 hours interval). Max dose: 60 mg/kg/day.</p>
+                            </div>
+                        </div>
+                    </div>                    <!-- IV Infusion Rate Calculator Subpanel -->
+                    <div id="iv-drip-calc" class="sub-tab-pane card glass-card mt-6">
+                        <div class="card-header">
+                            <h3 class="card-title text-gradient-cyan">IV Infusion Rate Calculator</h3>
+                        </div>
+                        <div class="card-body grid-layout cols-2">
+                            <div class="calculator-inputs flex flex-column gap-4">
+                                <div class="form-group">
+                                    <label for="ivVolume">Volume to Infuse (mL)</label>
+                                    <input type="number" id="ivVolume" class="calc-input" value="500">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ivTime">Infusion Duration (Hours)</label>
+                                    <input type="number" id="ivTime" class="calc-input" value="8">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ivDropFactor">Drop Factor (Drops/mL)</label>
+                                    <select id="ivDropFactor" class="calc-input">
+                                        <option value="20">20 gtt/mL (Standard Macro Drip)</option>
+                                        <option value="15">15 gtt/mL (Alternate Macro Drip)</option>
+                                        <option value="60">60 gtt/mL (Pediatric Micro Drip)</option>
+                                        <option value="10">10 gtt/mL (Blood Transfusion Drip Set)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="calculator-output flex flex-column justify-center align-center border-left-slate pl-6 text-center">
+                                <span class="output-label">Infusion Fluid Rates</span>
+                                <div class="score-circle-display text-cyan" id="ivDripRate" style="font-size: 2.2rem;">21 gtt/min</div>
+                                <div class="score-severity-tag bg-cyan text-dark" id="ivFlowRate">62.5 mL/hr</div>
+                                <p class="score-notes mt-4">Adjust flow control clamp to match the calculated drops per minute rate under visual count.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 12. HEALTH MONITOR VIEW -->
+                <section id="health-monitor" class="tab-pane">
+                    <div class="tabs-subnav-container">
+                        <button class="sub-tab-btn active" data-subtab="patient-vitals">Patient Vitals & NEWS2</button>
+                        <button class="sub-tab-btn" data-subtab="intern-wellness">My Health & Wellness</button>
+                    </div>
+
+                    <!-- SUBTAB: Patient NEWS2 Vital Monitor -->
+                    <div id="patient-vitals" class="sub-tab-pane active card glass-card mt-6">
+                        <div class="card-header">
+                            <h3 class="card-title text-gradient-cyan">Patient Vital Signs (NEWS2)</h3>
+                        </div>
+                        <div class="card-body grid-layout cols-2">
+                            <div class="calculator-inputs">
+                                <p class="text-secondary mb-4" style="font-size: 0.85rem;">
+                                    Input patient vitals to calculate the National Early Warning Score (NEWS2) to detect clinical deterioration.
+                                </p>
+                                <form id="news2Form" class="flex flex-column gap-4">
+                                    <div class="grid-layout cols-2 gap-4">
+                                        <div class="form-group">
+                                            <label for="newsRespiration">Respiration Rate (breaths/min)</label>
+                                            <input type="number" id="newsRespiration" value="16" min="4" max="60" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="newsSpO2Scale">SpO2 Scale</label>
+                                            <select id="newsSpO2Scale">
+                                                <option value="1">Scale 1 (Normal patients)</option>
+                                                <option value="2">Scale 2 (Hypercapnic respiratory failure / COPD)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid-layout cols-2 gap-4">
+                                        <div class="form-group">
+                                            <label for="newsSpO2">SpO2 (%)</label>
+                                            <input type="number" id="newsSpO2" value="98" min="50" max="100" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="newsAirSupport">Air or Oxygen?</label>
+                                            <select id="newsAirSupport">
+                                                <option value="air">Air (Room Air)</option>
+                                                <option value="oxygen">Supplemental Oxygen</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid-layout cols-2 gap-4">
+                                        <div class="form-group">
+                                            <label for="newsSystolicBP">Systolic BP (mmHg)</label>
+                                            <input type="number" id="newsSystolicBP" value="120" min="40" max="250" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="newsHeartRate">Heart Rate (beats/min)</label>
+                                            <input type="number" id="newsHeartRate" value="75" min="20" max="220" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid-layout cols-2 gap-4">
+                                        <div class="form-group">
+                                            <label for="newsConsciousness">Consciousness Level</label>
+                                            <select id="newsConsciousness">
+                                                <option value="alert">Alert (A)</option>
+                                                <option value="cvpu">New Confusion, Voice, Pain, or Unresponsive (CVPU)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="newsTemperature">Temperature (°C)</label>
+                                            <input type="number" id="newsTemperature" value="37.0" step="0.1" min="30" max="45" required>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-accent mt-2">Evaluate Vitals & NEWS2</button>
+                                </form>
+                            </div>
+
+                            <div class="calculator-output flex flex-column justify-between border-left-slate pl-6">
+                                <div class="text-center flex flex-column align-center justify-center flex-grow-1">
+                                    <span class="output-label">NEWS2 Score</span>
+                                    <div class="news2-badge-container py-4">
+                                        <span id="news2ScoreValue" class="news2-score-circle news2-low">0</span>
+                                    </div>
+                                    <h4 id="news2RiskTitle" class="mt-2 text-cyan font-bold" style="font-size: 1.15rem;">Low Clinical Risk</h4>
+                                    <p id="news2RiskDesc" class="text-secondary mt-2" style="font-size: 0.85rem; max-width: 250px;">
+                                        Patient vitals are stable. Continue routine clinical monitoring.
+                                    </p>
+                                </div>
+                                <div class="border-top-slate pt-4 mt-4" id="news2ActionBox">
+                                    <h5 class="text-accent mb-2" style="font-size: 0.85rem; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px;">Recommended Action Protocol</h5>
+                                    <div id="news2ActionProtocol" class="text-secondary" style="font-size: 0.82rem; line-height: 1.45;">
+                                        Minimum 12-hourly monitoring. Record scores on chart. Decided by ward nursing staff.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUBTAB: Intern Wellness Monitor -->
+                    <div id="intern-wellness" class="sub-tab-pane card glass-card mt-6">
+                        <div class="card-header">
+                            <h3 class="card-title text-gradient-emerald">My Daily Wellness Log</h3>
+                        </div>
+                        <div class="card-body grid-layout cols-2">
+                            <div class="calculator-inputs">
+                                <p class="text-secondary mb-4" style="font-size: 0.85rem;">
+                                    Long shifts, dehydration, and fatigue are common during internships. Log your stats daily to track your wellness trend and avoid burnout.
+                                </p>
+                                <form id="wellnessForm" class="flex flex-column gap-4">
+                                    <div class="grid-layout cols-2 gap-4">
+                                        <div class="form-group">
+                                            <label for="wellSleep">Sleep Last Night (hours)</label>
+                                            <input type="number" id="wellSleep" step="0.5" min="0" max="24" value="6" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="wellWater">Water Intake (glasses - 250ml each)</label>
+                                            <input type="number" id="wellWater" min="0" max="30" value="6" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid-layout cols-2 gap-4">
+                                        <div class="form-group">
+                                            <label for="wellCaffeine">Caffeine Cups (Coffee/Tea)</label>
+                                            <input type="number" id="wellCaffeine" min="0" max="20" value="2" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="wellFatigue">Fatigue Level (1-10)</label>
+                                            <select id="wellFatigue">
+                                                <option value="1">1 - Full of energy</option>
+                                                <option value="3">3 - Light fatigue</option>
+                                                <option value="5" selected>5 - Moderate tiredness</option>
+                                                <option value="7">7 - High exhaustion</option>
+                                                <option value="9">9 - Severe burnout / sleep deprived</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="wellNotes">Daily Reflection / Handover Note</label>
+                                        <input type="text" id="wellNotes" placeholder="e.g. 24h duty, survived on 2 cups of tea. Finished all case sheets.">
+                                    </div>
+
+                                    <button type="submit" class="btn btn-accent mt-2">Log Wellness Metrics</button>
+                                </form>
+                            </div>
+
+                            <div class="calculator-output flex flex-column justify-between border-left-slate pl-6">
+                                <div>
+                                    <h4 class="text-cyan font-bold mb-3" style="font-size: 0.95rem;">My Wellness Averages (Last 7 Days)</h4>
+                                    <div class="grid-layout cols-3 gap-2 text-center mb-4">
+                                        <div class="bg-slate-soft p-3 rounded">
+                                            <div class="text-cyan font-bold" id="avgSleepVal" style="font-size: 1.3rem;">6.5h</div>
+                                            <span class="text-secondary block mt-1" style="font-size: 0.7rem;">Sleep</span>
+                                        </div>
+                                        <div class="bg-slate-soft p-3 rounded">
+                                            <div class="text-emerald font-bold" id="avgWaterVal" style="font-size: 1.3rem;">7.2g</div>
+                                            <span class="text-secondary block mt-1" style="font-size: 0.7rem;">Water</span>
+                                        </div>
+                                        <div class="bg-slate-soft p-3 rounded">
+                                            <div class="text-rose font-bold" id="avgFatigueVal" style="font-size: 1.3rem;">4.8/10</div>
+                                            <span class="text-secondary block mt-1" style="font-size: 0.7rem;">Fatigue</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="border-top-slate pt-3" id="wellnessTipsContainer">
+                                    <h4 class="text-emerald font-bold mb-2" style="font-size: 0.88rem;">Self-Care Recommendations:</h4>
+                                    <ul id="wellnessTipsList" class="text-secondary" style="font-size: 0.78rem; padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
+                                        <li>Drink 1 glass of water for every cup of tea/coffee.</li>
+                                        <li>Take a 15-minute power nap when the unit is stable.</li>
+                                        <li>Check in with your peer interns for handovers to grab food.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Wellness History Table inside card -->
+                        <div class="border-top-slate p-6">
+                            <div class="flex justify-between align-center mb-4">
+                                <h4 class="card-title text-gradient-cyan" style="font-size: 1rem;">Wellness Logs History</h4>
+                                <button class="btn btn-sm btn-outline-rose" id="clearWellnessLogsBtn" style="padding: 2px 8px; font-size: 0.75rem;">Clear Logs</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Sleep (Hrs)</th>
+                                            <th>Water (Glasses)</th>
+                                            <th>Caffeine (Cups)</th>
+                                            <th>Fatigue Level</th>
+                                            <th>Reflection / Notes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="wellnessTableBody">
+                                        <!-- Dynamically populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. ECG DIAGNOSTIC ASSISTANT VIEW -->
+                <section id="ecg" class="tab-pane">">
+                    <div class="tabs-subnav-container">
+                        <button class="sub-tab-btn active" data-subtab="ecg-axis">Axis Deviation Calculator</button>
+                        <button class="sub-tab-btn" data-subtab="ecg-interpreter">Step-by-Step Interpreter</button>
+                        <button class="sub-tab-btn" data-subtab="ecg-library">ECG Reference Library</button>
+                    </div>
+
+                    <!-- ECG Axis Calculator Subpanel -->
+                    <div id="ecg-axis" class="sub-tab-pane active card glass-card mt-6">
+                        <div class="card-header">
+                            <h3 class="card-title text-gradient-cyan">Cardiac Axis Deviation Calculator</h3>
+                        </div>
+                        <div class="card-body grid-layout cols-2">
+                            <div class="axis-inputs flex flex-column gap-5">
+                                <p>Select the net QRS complex deflection in Lead I and Lead aVF to find the electrical axis deviation of the heart.</p>
+                                
+                                <div class="form-group">
+                                    <label class="mb-2 block">Lead I QRS Complex Deflection</label>
+                                    <div class="flex gap-4">
+                                        <label class="radio-card flex-grow-1 text-center">
+                                            <input type="radio" name="leadIDeflection" value="positive" checked>
+                                            <span class="radio-label">Positive (↑)</span>
+                                        </label>
+                                        <label class="radio-card flex-grow-1 text-center">
+                                            <input type="radio" name="leadIDeflection" value="negative">
+                                            <span class="radio-label">Negative (↓)</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="mb-2 block">Lead aVF QRS Complex Deflection</label>
+                                    <div class="flex gap-4">
+                                        <label class="radio-card flex-grow-1 text-center">
+                                            <input type="radio" name="leadaVFDeflection" value="positive" checked>
+                                            <span class="radio-label">Positive (↑)</span>
+                                        </label>
+                                        <label class="radio-card flex-grow-1 text-center">
+                                            <input type="radio" name="leadaVFDeflection" value="negative">
+                                            <span class="radio-label">Negative (↓)</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="axis-visualizer-output flex flex-column justify-center align-center border-left-slate pl-6 text-center">
+                                <span class="output-label">Calculated Electrical Axis</span>
+                                <div class="axis-dial-container mt-4 mb-4">
+                                    <!-- A decorative CSS graphic representing heart quadrants -->
+                                    <div class="axis-dial" id="axisDialGraphic">
+                                        <div class="dial-arrow normal" id="axisDialArrow"></div>
+                                        <span class="dial-label top-left">LAD</span>
+                                        <span class="dial-label top-right">Normal</span>
+                                        <span class="dial-label bottom-left">Extreme</span>
+                                        <span class="dial-label bottom-right">RAD</span>
+                                    </div>
+                                </div>
+                                <span class="score-severity-tag bg-emerald text-dark" id="ecgAxisTitle">Normal Axis (-30° to +90°)</span>
+                                <p class="score-notes mt-2 text-muted" id="ecgAxisEtiologies">Typical healthy finding. Seen in normal hearts, thin build.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step ECG Interpreter Subpanel -->
+                    <div id="ecg-interpreter" class="sub-tab-pane card glass-card mt-6">
+                        <div class="card-header">
+                            <h3 class="card-title text-gradient-indigo">Step-by-Step ECG Diagnosis Guide</h3>
+                        </div>
+                        <div class="card-body grid-layout cols-2">
+                            <form id="ecgInterpForm" class="flex flex-column gap-4">
+                                <div class="form-group">
+                                    <label for="ecgRate">1. Heart Rate (bpm)</label>
+                                    <select id="ecgRate">
+                                        <option value="normal">Normal (60 - 100 bpm)</option>
+                                        <option value="tachy">Tachycardia (> 100 bpm)</option>
+                                        <option value="brady">Bradycardia (< 60 bpm)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ecgRhythm">2. Rhythm regularity</label>
+                                    <select id="ecgRhythm">
+                                        <option value="regular">Regular</option>
+                                        <option value="irregular_irreg">Irregularly Irregular (no clear P waves)</option>
+                                        <option value="regular_irreg">Regularly Irregular</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ecgQrsWidth">3. QRS Complex Duration</label>
+                                    <select id="ecgQrsWidth">
+                                        <option value="narrow">Narrow QRS (< 120 ms / 3 small squares)</option>
+                                        <option value="wide">Wide QRS (≥ 120 ms / Bundle Branch Block / VT)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ecgStSegment">4. ST Segment Changes</label>
+                                    <select id="ecgStSegment">
+                                        <option value="normal">Isoelectric (No changes)</option>
+                                        <option value="elevation_ant">ST Elevation in V1-V4 (Anterior Wall STEMI)</option>
+                                        <option value="elevation_inf">ST Elevation in II, III, aVF (Inferior Wall STEMI)</option>
+                                        <option value="elevation_lat">ST Elevation in I, aVL, V5-V6 (Lateral Wall STEMI)</option>
+                                        <option value="depression">ST Depression / T-wave inversion (Ischemia / NSTEMI)</option>
+                                        <option value="diffuse_elevation">Diffuse ST Elevation with PR depression (Pericarditis)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ecgTWaves">5. T Waves</label>
+                                    <select id="ecgTWaves">
+                                        <option value="normal">Normal</option>
+                                        <option value="peaked">Hyperacute/Tall Peaked T waves (Hyperkalemia / early MI)</option>
+                                        <option value="inverted">Inverted T waves (Ischemia/Strain)</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn btn-indigo" id="submitEcgInterpBtn">Interpret Findings</button>
+                            </form>
+                            
+                            <div class="interpreter-result border-left-slate pl-6 flex flex-column justify-center align-center text-center">
+                                <span class="output-label">Diagnosis Report</span>
+                                <div class="ecg-report-result" id="ecgReportResultBox">
+                                    <div class="text-gradient-cyan" style="font-size: 1.5rem; font-weight: 700; margin: 15px 0;">Awaiting Input</div>
+                                    <p class="text-muted">Fill out the questionnaire on the left and click "Interpret Findings" to generate a clinical summary.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ECG Reference Library Subpanel -->
+                    <div id="ecg-library" class="sub-tab-pane card glass-card mt-6">
+                        <div class="card-header">
+                            <h3 class="card-title text-gradient-emerald">High-Yield ECG Patterns Library</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="grid-layout cols-3" id="ecgLibraryGrid">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. PRESCRIPTION MAKER VIEW -->
+                <section id="rx-maker" class="tab-pane">
+                    <div class="grid-layout cols-1-2">
+                        <!-- Left Panel: Prescription Form Editor -->
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <h3 class="card-title text-gradient-cyan">Rx Prescription Editor</h3>
+                            </div>
+                            <div class="card-body">
+                                <!-- Prescription Assistant Template Selector -->
+                                <div class="bg-slate-soft p-3 rounded mb-4 border-glow-cyan flex flex-column gap-2">
+                                    <label for="rxAssistantSelect" class="text-cyan font-bold" style="font-size: 0.85rem; display: flex; align-items: center; gap: 5px;">
+                                        <span>⚡ Clinical Prescription Assistant</span>
+                                    </label>
+                                    <div class="flex gap-2">
+                                        <select id="rxAssistantSelect" class="flex-grow-1" style="font-size: 0.85rem; padding: 6px; border-radius: 4px; background: var(--slate-dark); border: 1px solid var(--border-color); color: #fff;">
+                                            <option value="">-- Choose Diagnosis Template --</option>
+                                            <option value="bronchitis">Acute Bronchitis (Cough/Cold)</option>
+                                            <option value="ge">Acute Gastroenteritis (Diarrhea/Vomiting)</option>
+                                            <option value="uti">Urinary Tract Infection (UTI)</option>
+                                            <option value="gerd">GERD / Acid Peptic Disease</option>
+                                            <option value="hypertension">Essential Hypertension (OPD Start)</option>
+                                            <option value="diabetes">Type 2 Diabetes (OPD Routine)</option>
+                                            <option value="migraine">Acute Migraine Attack</option>
+                                        </select>
+                                        <button type="button" class="btn btn-sm btn-cyan" id="applyRxTemplateBtn">Auto-Fill</button>
+                                    </div>
+                                    <span class="text-muted" style="font-size: 0.75rem;">Fills diagnosis, complaints, standard meds, and home advice.</span>
+                                </div>
+
+                                <form id="rxForm" class="flex flex-column gap-4">
+                                    <div class="flex gap-4">
+                                        <div class="form-group flex-grow-1">
+                                            <label for="rxPatName">Patient Name</label>
+                                            <input type="text" id="rxPatName" placeholder="e.g. Ramesh Kumar" required>
+                                        </div>
+                                        <div class="form-group flex-width-80">
+                                            <label for="rxPatAge">Age</label>
+                                            <input type="number" id="rxPatAge" placeholder="42" required>
+                                        </div>
+                                        <div class="form-group flex-width-100">
+                                            <label for="rxPatSex">Gender</label>
+                                            <select id="rxPatSex" required>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex gap-4">
+                                        <div class="form-group flex-grow-1">
+                                            <label for="rxBp">BP (mmHg)</label>
+                                            <input type="text" id="rxBp" placeholder="120/80">
+                                        </div>
+                                        <div class="form-group flex-grow-1">
+                                            <label for="rxPulse">Pulse (bpm)</label>
+                                            <input type="number" id="rxPulse" placeholder="78">
+                                        </div>
+                                        <div class="form-group flex-grow-1">
+                                            <label for="rxTemp">Temp (°F)</label>
+                                            <input type="text" id="rxTemp" placeholder="98.4">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="rxComplaints">Chief Complaints</label>
+                                        <textarea id="rxComplaints" rows="2" placeholder="e.g. Cough with expectoration, fever x 3 days" required></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="rxDiagnosis">Diagnosis / Working Assessment</label>
+                                        <input type="text" id="rxDiagnosis" placeholder="e.g. Acute Bronchitis" required>
+                                    </div>
+
+                                    <!-- Add Drug Subsection -->
+                                    <div class="border-top-slate pt-3">
+                                        <h4 class="text-cyan mb-2" style="font-size: 1rem;">Add Medication (Rx)</h4>
+                                        <div class="flex flex-column gap-3">
+                                            <div class="flex gap-2">
+                                                <input type="text" id="rxAddDrugName" class="flex-grow-1" placeholder="Drug Name (e.g. Amoxicillin 500mg)">
+                                                <input type="text" id="rxAddDrugRoute" class="flex-width-100" placeholder="Route (Oral, IV)">
+                                            </div>
+                                            <div class="flex gap-2 align-center">
+                                                <select id="rxAddDrugFreq" class="flex-grow-1">
+                                                    <option value="OD">OD (Once daily)</option>
+                                                    <option value="BD">BD (Twice daily)</option>
+                                                    <option value="TDS">TDS (Three times daily)</option>
+                                                    <option value="QID">QID (Four times daily)</option>
+                                                    <option value="HS">HS (At bedtime)</option>
+                                                    <option value="PRN">PRN (As needed / SOS)</option>
+                                                </select>
+                                                <input type="text" id="rxAddDrugDur" class="flex-width-100" placeholder="Dur. (e.g. 5 Days)">
+                                                <button type="button" class="btn btn-outline-cyan" id="rxAddDrugRowBtn">Add</button>
+                                            </div>
+                                            <div class="form-group">
+                                                <input type="text" id="rxAddDrugInst" placeholder="Special Instructions (e.g. After food)">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="rxAdvice">General Advice & Follow-Up Instructions</label>
+                                        <textarea id="rxAdvice" rows="2" placeholder="e.g. Drink warm fluids, steam inhalation, review in OPD if fever persists."></textarea>
+                                    </div>
+                                    
+                                    <button type="button" class="btn btn-accent mt-2" id="clearRxBtn">Reset Form</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Live Prescription Preview & Printing -->
+                        <div class="card glass-card">
+                            <div class="card-header flex justify-between align-center">
+                                <h3 class="card-title text-gradient-emerald">Prescription Preview</h3>
+                                <button class="btn btn-sm btn-emerald" id="printRxBtn">Print Rx Pad</button>
+                            </div>
+                            <div class="card-body bg-white text-dark p-6 rx-preview-container" id="rxPrintArea">
+                                <!-- Standard Medical Rx Layout -->
+                                <div class="rx-pad-header">
+                                    <div class="clinic-details">
+                                        <h2>MEDINTERN MEDICAL CLINIC</h2>
+                                        <p>MBBS Intern Ward OPD Services | General Medicine Rotation</p>
+                                        <p>Clinical Log Ref: MD-2026-N99</p>
+                                    </div>
+                                    <div class="doctor-details text-right">
+                                        <h3 id="rxDocName">Dr. Aditya, MBBS</h3>
+                                        <p>Medical Intern</p>
+                                        <p>State Reg No: 88721-A</p>
+                                    </div>
+                                </div>
+                                <hr class="rx-divider">
+                                <div class="rx-pad-patient-info flex justify-between mb-4">
+                                    <div><strong>Patient Name:</strong> <span id="rxPreviewPatName">Ramesh Kumar</span></div>
+                                    <div><strong>Age/Sex:</strong> <span id="rxPreviewPatAgeSex">42 / Male</span></div>
+                                    <div><strong>Date:</strong> <span id="rxPreviewDate">05-07-2026</span></div>
+                                </div>
+                                <div class="rx-pad-vitals mb-4">
+                                    <strong>Vitals:</strong> BP: <span id="rxPreviewPatBp">120/80 mmHg</span> | Pulse: <span id="rxPreviewPatPulse">78 bpm</span> | Temp: <span id="rxPreviewPatTemp">98.4°F</span>
+                                </div>
+                                <div class="rx-pad-clinical mb-4">
+                                    <p><strong>Chief Complaints:</strong> <span id="rxPreviewPatComplaints">Cough with expectoration, fever x 3 days</span></p>
+                                    <p><strong>Diagnosis:</strong> <span id="rxPreviewPatDiag">Acute Bronchitis</span></p>
+                                </div>
+                                
+                                <div class="rx-symbol" style="font-size: 2rem; font-family: 'Times New Roman', serif; font-weight: bold; margin-bottom: 5px;">℞</div>
+                                
+                                <table class="rx-drugs-table mb-6">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Medication Name</th>
+                                            <th>Frequency</th>
+                                            <th>Route</th>
+                                            <th>Duration</th>
+                                            <th>Instructions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="rxPreviewDrugsBody">
+                                        <!-- Javascript fills rows -->
+                                    </tbody>
+                                </table>
+
+                                <div class="rx-pad-advice mb-6">
+                                    <strong>Advice / Instructions:</strong>
+                                    <p id="rxPreviewAdvice">Drink warm fluids, steam inhalation, review in OPD if fever persists.</p>
+                                </div>
+
+                                <div class="rx-pad-footer flex justify-between align-end mt-6">
+                                    <div class="stamp-box">
+                                        <div class="stamp">MEDINTERN LOG VALIDATED</div>
+                                    </div>
+                                    <div class="signature-box text-center">
+                                        <div class="sig-line"></div>
+                                        <p>Medical Officer Signature</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. WARD CHECKLIST VIEW -->
+                <section id="ward-checklist" class="tab-pane">
+                    <div class="card glass-card">
+                        <div class="card-header flex justify-between align-center flex-wrap gap-4">
+                            <h3 class="card-title text-gradient-cyan">Patient Ward Round Task Manager</h3>
+                            <button class="btn btn-sm btn-outline-emerald" id="clearCompletedTasksBtn">Clear Completed Jobs</button>
+                        </div>
+                        <div class="card-body">
+                            <!-- Add Task Form Row -->
+                            <form id="addWardTaskForm" class="flex gap-2 flex-wrap mb-6 border-bottom-slate pb-4 align-end">
+                                <div class="form-group flex-width-100">
+                                    <label for="taskWard">Ward</label>
+                                    <input type="text" id="taskWard" placeholder="e.g. Ward 4B" required>
+                                </div>
+                                <div class="form-group flex-width-80">
+                                    <label for="taskBed">Bed</label>
+                                    <input type="text" id="taskBed" placeholder="e.g. Bed 12" required>
+                                </div>
+                                <div class="form-group flex-grow-1">
+                                    <label for="taskDesc">Task / Job Description</label>
+                                    <input type="text" id="taskDesc" placeholder="e.g. Draw blood for K+ levels, verify ECG reports" required>
+                                </div>
+                                <div class="form-group flex-width-120">
+                                    <label for="taskPriority">Priority</label>
+                                    <select id="taskPriority">
+                                        <option value="high">High Priority</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="low">Low</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-accent">Add Task</button>
+                            </form>
+
+                            <div class="filter-bar flex gap-4 mb-4">
+                                <input type="text" id="searchTasks" class="search-input" placeholder="Search checklist by bed, ward, details...">
+                                <select id="filterPriority" class="filter-select">
+                                    <option value="All">All Priorities</option>
+                                    <option value="high">High Only</option>
+                                    <option value="medium">Medium Only</option>
+                                    <option value="low">Low Only</option>
+                                </select>
+                            </div>
+
+                            <div class="checklist-container" id="wardChecklistContainer">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. EMERGENCY PROTOCOLS VIEW -->
+                <section id="emergency" class="tab-pane">
+                    <div class="grid-layout cols-1-3">
+                        <!-- Left Panel: Protocols Selector list -->
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <h3 class="card-title text-gradient-gold">Bedside Protocols</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-4 text-muted">Select an emergency pathway below to display the step-by-step stabilization sequence.</p>
+                                <div class="list-group" id="protocolSelectGroup">
+                                    <button class="list-group-item active" data-protocol="anaphylaxis">1. Anaphylaxis Management</button>
+                                    <button class="list-group-item" data-protocol="dka">2. Diabetic Ketoacidosis (DKA)</button>
+                                    <button class="list-group-item" data-protocol="acls">3. ACLS Cardiac Arrest Algorithm</button>
+                                    <button class="list-group-item" data-protocol="se">4. Status Epilepticus</button>
+                                    <button class="list-group-item" data-protocol="asthma">5. Acute Severe Asthma</button>
+                                    <button class="list-group-item" data-protocol="ape">6. Acute Pulmonary Edema (LMNOP)</button>
+                                </div>
+                                
+                                <!-- Interactive CPR Timer for ACLS -->
+                                <div class="cpr-timer-box mt-6 p-4 rounded bg-slate-soft border-glow-cyan text-center" id="aclsTimerBox">
+                                    <h4 class="text-cyan mb-1">CPR 2-Min Cycle Helper</h4>
+                                    <span class="timer-display block py-2" id="cprTimerDisplay" style="font-size: 2rem;">02:00</span>
+                                    <div class="flex gap-2 justify-center">
+                                        <button class="btn btn-sm btn-cyan" id="startCprTimerBtn">Start Cycle</button>
+                                        <button class="btn btn-sm btn-outline-cyan" id="resetCprTimerBtn">Reset</button>
+                                    </div>
+                                    <p class="subtext mt-2 text-muted">Will beep at 2 minutes for rhythm/pulse check.</p>
+                                    <audio id="beepSound" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==\"></audio>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Active Protocol Display -->
+                        <div class="card glass-card border-glow-gold" id="protocolDisplayContainer">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11. DUTY SCHEDULER VIEW -->
+                <section id="duty-scheduler" class="tab-pane">
+                    <div class="grid-layout cols-1-2">
+                        <!-- Add Shift Card -->
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <h3 class="card-title text-gradient-cyan">Schedule Internship Duty Shift</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="addDutyForm" class="flex flex-column gap-4">
+                                    <div class="form-group">
+                                        <label for="dutyDate">Date</label>
+                                        <input type="date" id="dutyDate" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="dutyPosting">Clinical Department</label>
+                                        <select id="dutyPosting" required>
+                                            <option value="">Select Posting</option>
+                                            <option value="Medicine">Internal Medicine</option>
+                                            <option value="Surgery">General Surgery</option>
+                                            <option value="OB-GYN">OB-GYN</option>
+                                            <option value="Pediatrics">Pediatrics</option>
+                                            <option value="Orthopedics">Orthopedics</option>
+                                            <option value="Casualty">Casualty/ER</option>
+                                            <option value="Community Medicine">Community Medicine</option>
+                                            <option value="Others">Others</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="dutyType">Shift Type</label>
+                                        <select id="dutyType" required>
+                                            <option value="General">General Duty (8:00 AM - 4:00 PM)</option>
+                                            <option value="On-Call">On-Call Shift (24 Hours)</option>
+                                            <option value="Night">Night Duty (8:00 PM - 8:00 AM)</option>
+                                            <option value="Post-Duty">Post-Duty (Rest/Academic Day)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="dutyWard">Location / Ward Unit</label>
+                                        <input type="text" id="dutyWard" placeholder="e.g. ICU, Female Ward 3, ER Unit A" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="dutyNotes">Shift Tasks / Handover Notes</label>
+                                        <textarea id="dutyNotes" rows="3" placeholder="e.g. Check morning vitals for post-op patients; collect blood gas report for Bed 8."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-accent mt-2">Log Shift to Roster</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Schedule History Card -->
+                        <div class="card glass-card">
+                            <div class="card-header flex justify-between align-center">
+                                <h3 class="card-title text-gradient-cyan">Upcoming Shifts & Roster</h3>
+                                <button class="btn btn-sm btn-outline-cyan" id="clearRosterBtn">Clear Passed Duties</button>
+                            </div>
+                            <div class="card-body">
+                                <div class="roster-timeline flex flex-column gap-4" id="rosterTimelineContainer">
+                                    <!-- JavaScript populates -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Profile Setup Modal -->
+    <div class="modal-overlay hidden" id="profileModal">
+        <div class="modal-card glass-card border-glow-cyan">
+            <div class="modal-header">
+                <h3>Intern Profile Configuration</h3>
+                <button class="close-modal-btn" id="closeProfileModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="profileForm" class="flex flex-column gap-4">
+                    <div class="form-group">
+                        <label for="profName">Name</label>
+                        <input type="text" id="profName" value="Dr. Aditya" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profActiveRot">Current Rotation Posting</label>
+                        <select id="profActiveRot" required>
+                            <option value="Medicine">Internal Medicine</option>
+                            <option value="Surgery">General Surgery</option>
+                            <option value="OB-GYN">OB-GYN</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="Orthopedics">Orthopedics</option>
+                            <option value="Casualty">Casualty/Emergency</option>
+                            <option value="Community Medicine">Community Medicine</option>
+                        </select>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="form-group flex-grow-1">
+                            <label for="profStartDate">Internship Start Date</label>
+                            <input type="date" id="profStartDate" value="2026-03-01" required>
+                        </div>
+                        <div class="form-group flex-grow-1">
+                            <label for="profEndDate">Internship End Date</label>
+                            <input type="date" id="profEndDate" value="2027-02-28" required>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 10px;">
+                        <label for="googleClientId" class="text-cyan" style="font-size: 0.8rem;">Google OAuth Client ID (optional)</label>
+                        <input type="text" id="googleClientId" placeholder="e.g. 123456-abcdef.apps.googleusercontent.com" style="font-size: 0.8rem;">
+                        <span class="text-muted" style="font-size: 0.65rem; display: block; margin-top: 2px;">Enable Google Drive API & OAuth Client ID in Google Cloud Console. Default is mock-backup for immediate test.</span>
+                    </div>
+                    <button type="submit" class="btn btn-accent mt-2">Save Profile Settings</button>
+                </form>
+
+                <hr class="rx-divider" style="margin: 20px 0; border-color: rgba(255, 255, 255, 0.08);">
+                <div class="google-drive-sync-section">
+                    <h4 class="text-cyan mb-2" style="font-size: 1rem; display: flex; align-items: center; gap: 8px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                        <span>Google Drive Backup Assistant</span>
+                    </h4>
+                    <p class="text-secondary mb-3" style="font-size: 0.8rem;">Securely sign in with Google to backup your clinical logs, rotations data, and duties schedule to your personal Google Drive, or restore them anytime.</p>
+                    
+                    <div id="googleAuthContainer" class="flex flex-column gap-3">
+                        <!-- If Not Logged In -->
+                        <div id="googleLoggedOutArea" class="flex flex-column gap-2 align-center p-3 rounded" style="background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(255, 255, 255, 0.1);">
+                            <button type="button" class="btn btn-emerald" id="googleSignInBtn" style="display: inline-flex; align-items: center; gap: 8px; justify-content: center; width: 100%;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.24 10.285V13.4h6.887C18.2 15.614 15.645 18 12.24 18c-3.86 0-7-3.14-7-7s3.14-7 7-7c1.7 0 3.3 0.686 4.5 1.8l2.4-2.4C17.3 1.714 14.9 1 12.24 1A9.973 9.973 0 0 0 2.25 11c0 5.5 4.5 10 9.99 10 5.76 0 9.96-4.057 9.96-10 0-.585-.05-1.17-.15-1.715h-9.81z"/></svg>
+                                <span>Sign In with Gmail / Google</span>
+                            </button>
+                            <span class="text-muted text-center" style="font-size: 0.7rem; display: block; margin-top: 5px;">Requires drive.file authorization to manage its own backups.</span>
+                        </div>
+
+                        <!-- If Logged In -->
+                        <div id="googleLoggedInArea" class="hidden flex flex-column gap-3 p-3 rounded" style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2);">
+                            <div class="flex justify-between align-center flex-wrap gap-2">
+                                <span class="text-cyan font-bold" style="font-size: 0.8rem;" id="googleUserEmail">Connected to Google Drive</span>
+                                <button type="button" class="btn btn-sm btn-outline-rose" id="googleSignOutBtn" style="padding: 2px 6px; font-size: 0.72rem; line-height: 1;">Sign Out</button>
+                            </div>
+                            
+                            <div class="flex gap-2">
+                                <button type="button" class="btn btn-emerald" id="googleBackupBtn" style="font-size: 0.78rem; padding: 6px 12px; flex-grow: 1;">📤 Backup logs to Drive</button>
+                                <button type="button" class="btn btn-cyan" id="googleRestoreBtn" style="font-size: 0.78rem; padding: 6px 12px; flex-grow: 1;">📥 Restore logs from Drive</button>
+                            </div>
+
+                            <p class="text-muted text-center" style="font-size: 0.72rem; margin-top: 5px;" id="googleSyncStatus">Last synced: Never</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
